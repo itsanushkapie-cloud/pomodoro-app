@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#8493c9" />
+  <title>Pomodoro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- HOME -->
+    <section id="homePage" class="page active">
+      <button id="menuBtn" class="icon-btn menu-btn" aria-label="Open menu">☷</button>
+
+      <div class="home-layout">
+        <div class="timer-zone">
+          <div id="timerRing" class="timer-ring">
+            <div id="timerProgress" class="timer-progress"></div>
+            <button id="timerButton" class="timer-button" aria-label="Start timer">▶</button>
+          </div>
+
+          <div id="sessionDots" class="session-dots" aria-label="Pomodoro progress"></div>
+
+          <div id="timerLabel" class="timer-label">POMODORO <span>25 MIN</span></div>
+        </div>
+
+        <div class="mode-picker">
+          <button class="mode-option active" data-mode="pomodoro">POMODORO <span id="homePomodoro">25</span> MIN</button>
+          <button class="mode-option" data-mode="short">SHORT BREAK <span id="homeShort">5</span> MIN</button>
+          <button class="mode-option" data-mode="long">LONG BREAK <span id="homeLong">15</span> MIN</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settingsPage" class="page subpage">
+      <header class="sub-header">
+        <button class="back-btn" data-page="homePage">‹</button>
+        <h1>SETTINGS</h1>
+      </header>
+
+      <div class="settings-scroll">
+        <section class="settings-section">
+          <h2>DURATIONS</h2>
+          <div class="setting-grid three">
+            <label class="setting-card">
+              <input id="pomodoroDuration" type="number" min="1" max="180" />
+              <strong>POMODORO</strong>
+            </label>
+            <label class="setting-card">
+              <input id="shortDuration" type="number" min="1" max="60" />
+              <strong>BREAK</strong>
+            </label>
+            <label class="setting-card">
+              <input id="longDuration" type="number" min="1" max="120" />
+              <strong>LONG BREAK</strong>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h2>SOUND THEMES</h2>
+          <div class="sound-row">
+            <label class="add-sound setting-card">
+              <span class="plus-circle">＋</span>
+              <strong>ADD SOUND</strong>
+              <input id="soundFile" type="file" accept="audio/*" hidden />
+            </label>
+            <button id="notificationSoundToggle" class="setting-card choice-card">
+              <span class="choice-circle"></span>
+              <strong>NOTIFICATION<br/>SOUND</strong>
+            </button>
+            <button id="alarmSoundToggle" class="setting-card choice-card">
+              <span class="choice-circle"></span>
+              <strong>ALARM SOUND</strong>
+            </button>
+          </div>
+          <div id="soundName" class="sound-name">No custom sound selected</div>
+        </section>
+
+        <section class="settings-section">
+          <h2>OTHER PREFERENCES</h2>
+
+          <div class="setting-grid two">
+            <label class="setting-card">
+              <input id="cyclesUntilLong" type="number" min="1" max="20" />
+              <strong>POMODOROS UNTIL<br/>LONG BREAK</strong>
+            </label>
+            <label class="setting-card">
+              <input id="dailyGoal" type="number" min="1" max="50" />
+              <strong>DAILY GOAL</strong>
+            </label>
+          </div>
+
+          <div class="toggle-card" data-setting="vibrate">
+            <div class="choice-circle"></div>
+            <div>VIBRATE</div>
+          </div>
+
+          <div class="toggle-card" data-setting="autoStartBreaks">
+            <div class="choice-circle"></div>
+            <div>AUTOSTART BREAKS</div>
+          </div>
+
+          <div class="toggle-card" data-setting="autoStartPomodoros">
+            <div class="choice-circle"></div>
+            <div>AUTOSTART POMODOROS</div>
+          </div>
+
+          <div class="toggle-card" data-setting="showNotification">
+            <div class="choice-circle"></div>
+            <div>SHOW NOTIFICATION</div>
+          </div>
+
+          <div class="toggle-card" data-setting="keepAwake">
+            <div class="choice-circle"></div>
+            <div>KEEP PHONE AWAKE</div>
+          </div>
+
+          <button id="saveSettings" class="primary-btn">SAVE SETTINGS</button>
+        </section>
+
+        <section class="settings-section bottom-links">
+          <button id="trackerFromSettings" class="big-link">▥<span>TRACKER</span></button>
+        </section>
+      </div>
+    </section>
+
+    <!-- TRACKER -->
+    <section id="trackerPage" class="page subpage">
+      <header class="sub-header">
+        <button class="back-btn" data-page="homePage">‹</button>
+        <h1>TRACKER</h1>
+      </header>
+
+      <div class="tracker-scroll">
+        <section class="tracker-card">
+          <h2>DAILY TRACKER</h2>
+          <div id="dailyChart" class="daily-chart"></div>
+        </section>
+
+        <section class="tracker-card">
+          <h2>WEEKLY TRACKER</h2>
+          <div id="weeklyChart" class="weekly-chart"></div>
+        </section>
+
+        <section class="tracker-card calendar-card">
+          <h2>CALENDAR</h2>
+          <div class="calendar-controls">
+            <button class="calendar-tab active" data-calendar="date">DATE</button>
+            <button class="calendar-tab" data-calendar="month">MONTH</button>
+            <button class="calendar-tab" data-calendar="year">YEAR</button>
+          </div>
+
+          <div class="calendar-input-row">
+            <input id="historyDate" type="date" />
+            <select id="historyMonth"></select>
+            <select id="historyYear"></select>
+          </div>
+
+          <div id="historyOutput" class="history-output"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
